@@ -1,16 +1,16 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 class UserCreate(BaseModel):
     username: str
     email: str
     password: str
 
 class UserLogin(BaseModel):
-    email = Column(String, unique=True, index=True)
+    email : str
     password : str
 
 class UserResponse(BaseModel):
     id: int
     username : str
-    email = Column(String, unique=True, index=True)
+    email : str
     role : str
     is_active: bool
